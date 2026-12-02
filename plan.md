@@ -1,5 +1,5 @@
 # Goal
-This is a project aimed to integrate the declarative query capabilities directly into the Python language. The project needs to support querying over lists. The following example shows a complete query operation when the project is finisehd:
+(Assume single-thread) This is a project aimed to integrate the declarative query capabilities directly into the Python language. The project needs to support querying over lists. The following example shows a complete query operation when the project is finisehd:
 
 ```python
 # specify the data source
@@ -17,6 +17,25 @@ for s in scoreQuery:
     print(f'{s} ')
 
 # output: 97 92 81
+```
+
+## Build and Run CPython
+```bash
+# Regeneration from Modified Grammar
+cd cpython
+make regen-pegen      # python.gram → Parser/parser.c + Parser/parser_invalid.c
+make regen-keyword    # python.gram → Lib/keyword.py
+make -j8              # then compile
+
+# Rebuild
+cd /Users/justinchung/Code/Python/PyLINQ/cpython
+make -j8            # or: make OPT="-g -O0" -j8   for easier stepping
+
+# Run the test once to refresh the .pyc
+./python.exe -m unittest test.test_query.QueryMergeTests.test_merged
+
+# Run cpython
+./cpython/python.exe file.py
 ```
 
 ## Stage 1: Lexer (Tokenizer) + Parser (PEG)

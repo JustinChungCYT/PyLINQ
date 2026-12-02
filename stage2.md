@@ -88,3 +88,18 @@ for student in studentsQuery:
     print(student.name)
 # output: ['A']
 ```
+
+## Regeneration from Modified Grammar
+```bash
+cd cpython
+make regen-pegen      # python.gram → Parser/parser.c + Parser/parser_invalid.c
+make regen-keyword    # python.gram → Lib/keyword.py
+make -j8              # then compile
+```
+
+## Comparison with MS LINQ (List support only)
+### Matches
+1. Any number of `where` clauses in a `from` clause
+2. Deferred execution
+3. Both iterate the list itself and not a copy
+4. Nesting
